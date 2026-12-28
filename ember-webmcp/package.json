@@ -8,6 +8,9 @@
   "repository": "",
   "license": "MIT",
   "author": "",
+  "imports": {
+    "#*": "./src/*"
+  },
   "exports": {
     ".": {
       "types": "./declarations/index.d.ts",
@@ -90,6 +93,8 @@
     "version": 2,
     "type": "addon",
     "main": "addon-main.cjs",
-    "app-js": {}
+    "app-js": {
+      "./services/webmcp.js": "./dist/_app_/services/webmcp.js"
+    }
   }
 }
