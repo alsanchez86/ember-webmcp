@@ -9,6 +9,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
+      "#tests/*": ["./tests/*"],
       "#*": ["./src/*"],
       "demo-app/*": ["./demo-app/*"]
     },

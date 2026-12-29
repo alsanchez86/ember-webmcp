@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { extensions, ember, classicEmberSupport } from '@embroider/vite';
 import { babel } from '@rollup/plugin-babel';
@@ -14,6 +15,11 @@ export default defineConfig({
       extensions,
     }),
   ],
+  resolve: {
+    alias: {
+      '#tests': fileURLToPath(new URL('./tests', import.meta.url)),
+    },
+  },
   build: {
     rollupOptions: {
       input: {
