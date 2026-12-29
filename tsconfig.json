@@ -8,6 +8,10 @@
   "include": ["src/**/*", "tests/**/*", "unpublished-development-types/**/*", "demo-app/**/*"],
   "compilerOptions": {
     "rootDir": ".",
+    "paths": {
+      "#*": ["./src/*"],
+      "demo-app/*": ["./demo-app/*"]
+    },
     "types": ["ember-source/types", "vite/client", "@embroider/core/virtual", "@glint/ember-tsc/types"]
   }
 }

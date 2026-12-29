@@ -9,8 +9,30 @@ const addon = new Addon({
 });
 
 const rootDirectory = dirname(fileURLToPath(import.meta.url));
+const srcDirectory = resolve(rootDirectory, './src');
 const babelConfig = resolve(rootDirectory, './babel.publish.config.cjs');
 const tsConfig = resolve(rootDirectory, './tsconfig.publish.json');
+
+/**
+ * Resolves internal `#` subpath imports to physical files in `src/`
+ * so Rollup emits standard relative imports inside `dist/`.
+ */
+const resolveSubpathImports = {
+  name: 'resolve-subpath-imports',
+  resolveId: {
+    filter: {
+      id: /^#/,
+    },
+    handler(source, importer, options) {
+      const subpath = source.slice(1);
+
+      return this.resolve(resolve(srcDirectory, subpath), importer, {
+        ...options,
+        skipSelf: true,
+      });
+    },
+  },
+};
 
 export default {
   // This provides defaults that work well alongside `publicEntrypoints` below.
@@ -18,6 +40,8 @@ export default {
   output: addon.output(),
 
   plugins: [
+    resolveSubpathImports,
+
     // These are the modules that users should be able to import from your
     // addon. Anything not listed here may get optimized away.
     // By default all your JavaScript modules (**/*.js) will be importable.

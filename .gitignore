@@ -18,3 +18,6 @@ node_modules/
 
 # potentially containing secrets
 *.local
+
+# others
+.DS_Store

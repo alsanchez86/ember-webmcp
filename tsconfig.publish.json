@@ -21,7 +21,9 @@
       imports to files on disk
     */
     "rootDir": "./src",
-
+    "paths": {
+      "#*": ["./src/*"]
+    },
     "types": ["ember-source/types", "vite/client", "@glint/ember-tsc/types"]
   }
 }
