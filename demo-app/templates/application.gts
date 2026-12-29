@@ -1,11 +1,28 @@
-import { pageTitle } from 'ember-page-title';
+import type { TOC } from '@ember/component/template-only';
+import type { ApplicationRouteModel } from 'demo-app/routes/application';
 
-const greeting = 'hello';
+export interface ApplicationTemplateSignature {
+  Args: {
+    model: ApplicationRouteModel;
+  };
+}
 
-<template>
-  {{pageTitle "Demo App"}}
+const ApplicationTemplate: TOC<ApplicationTemplateSignature> = <template>
+  <main>
+    <h1>
+      ember-webmcp Demo app
+    </h1>
 
-  <h1>Welcome to ember!</h1>
+    <p>
+      {{#if @model.isServiceAvailable}}
+        WebMcpService is available.
+      {{else}}
+        WebMcpService is not available.
+      {{/if}}
+    </p>
 
-  {{greeting}}, world!
-</template>
+    {{outlet}}
+  </main>
+</template>;
+
+export default ApplicationTemplate;
