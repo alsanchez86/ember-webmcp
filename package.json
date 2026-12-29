@@ -1,13 +1,16 @@
 {
   "name": "ember-webmcp",
-  "version": "0.0.0",
-  "description": "The default blueprint for Embroider v2 addons.",
+  "version": "1.0.0",
+  "description": "Webmcp addon v2 for Ember",
   "keywords": [
     "ember-addon"
   ],
-  "repository": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alsanchez86/ember-webmcp.git"
+  },
   "license": "MIT",
-  "author": "",
+  "author": "alsanchez86",
   "imports": {
     "#src/*": "./src/*"
   },
@@ -101,5 +104,6 @@
     "app-js": {
       "./services/webmcp-service.js": "./dist/_app_/services/webmcp-service.js"
     }
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }
