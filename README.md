@@ -4,7 +4,7 @@
 
 ## Compatibility
 
-- Ember.js v4.12 or above
+- Ember.js v5.8 or above
 - Embroider or ember-auto-import v2
 
 ## Installation
@@ -16,6 +16,16 @@ ember install ember-webmcp
 ## Usage
 
 [Longer description of how to use the addon in apps.]
+
+> TODO: Document the package's public API.
+>
+> For each public api (including components, helpers, modifiers, and other apis) include:
+>
+> - The import path for a consumer (e.g. `import MyAddonsComponent from 'my-addon/components/my-addons-component'`)
+> - What it does
+> - Parameters/options
+> - Return value
+> - Example usage
 
 ## Contributing
 
