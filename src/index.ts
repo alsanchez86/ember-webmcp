@@ -6,4 +6,4 @@ export type {
   ModelContextToolCall,
   ModelContextToolResult,
   ModelContextToolSchema,
-} from '#types/mode-context.ts';
+} from '#types/model-context.ts';

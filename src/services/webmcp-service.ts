@@ -1,6 +1,11 @@
 import type Owner from '@ember/owner';
 import Service from '@ember/service';
-import type { ModelContext, ModelContextTool, ModelContextToolCall, ModelContextToolResult } from '#types/mode-context';
+import type {
+  ModelContext,
+  ModelContextTool,
+  ModelContextToolCall,
+  ModelContextToolResult,
+} from '#types/model-context.ts';
 
 declare global {
   interface Document {
