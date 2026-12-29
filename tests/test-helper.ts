@@ -27,7 +27,7 @@ export function start() {
     TestApp.create({
       autoboot: false,
       rootElement: '#ember-testing',
-    }),
+    })
   );
   setup(QUnit.assert);
   setupEmberOnerrorValidation();
